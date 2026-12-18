@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AGF Strumenti</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icon.png">
-<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <meta name="theme-color" content="#db0632">
 <script>try{const m=localStorage.getItem('agf-mode');if(m==="light"||m==="dark")document.documentElement.dataset.mode=m}catch{}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -163,6 +163,9 @@ label{display:grid;gap:6px}
 .tag.agf{display:inline-flex;align-items:center;gap:4px}
 .tag.agf svg{width:13px;height:13px;stroke-width:2.2}
 .tag.me{background:var(--paper);color:var(--ink)}
+#inst[hidden]{display:none}
+.isteps{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.isteps b{font-weight:600}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
 .opts input{position:absolute;opacity:0;width:1px;height:1px}
 .opts label{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);cursor:pointer}
@@ -171,7 +174,7 @@ label{display:grid;gap:6px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle fill="currentColor" cx="12" cy="12" r="4.6"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7" stroke-width="2.2"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M14.2 3.2a8.8 8.8 0 1 0 6.6 12.4 7.2 7.2 0 0 1-6.6-12.4z" stroke="none"/><path fill="currentColor" d="M18.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" stroke="none"/></symbol><symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-euro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.4 8.7a4.4 4.4 0 1 0 0 6.6"/><path d="M7.2 10.7h6M7.2 13.3h6"/></symbol><symbol id="i-die" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M7 8h10v5.5L14 16H7z"/><path d="M12 8v8" stroke-dasharray="1.6 2"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 16.5h4" stroke-dasharray="2 2"/></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M14.6 12.3a3 3 0 1 0 0 4.2M9 13.5h4M9 15.3h4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><path d="M12 7.8v.1"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.6 6.6L12 13l8.4-6.4"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4"/><path d="M3 16l9 4 9-4"/></symbol><symbol id="i-blade" viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M6 19V8.5L12 4l6 4.5V19"/><path d="M12 4v15" stroke-dasharray="1.6 2"/></symbol><symbol id="i-laser" viewBox="0 0 24 24"><path d="M12 3v6"/><path d="M8 9h8l-4 5z"/><path d="M12 14v3" stroke-dasharray="1 1.6"/><path d="M4 20h16"/><path d="M9 20l1.5-2.5h3L15 20"/></symbol><symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 16.5L16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l2 2M10 9.5l1.5 1.5M13 6.5l2 2"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol><symbol id="i-sheet" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.9 12.1L19 4"/><path d="M16 7l2.5 2.5M13.8 9.2l2 2"/></symbol><symbol id="i-pen2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 5v5h-5"/><path d="M19.4 10A8 8 0 1 0 20 14"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol><symbol id="i-win" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle fill="currentColor" cx="12" cy="12" r="4.6"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7" stroke-width="2.2"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M14.2 3.2a8.8 8.8 0 1 0 6.6 12.4 7.2 7.2 0 0 1-6.6-12.4z" stroke="none"/><path fill="currentColor" d="M18.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" stroke="none"/></symbol><symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-euro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.4 8.7a4.4 4.4 0 1 0 0 6.6"/><path d="M7.2 10.7h6M7.2 13.3h6"/></symbol><symbol id="i-die" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M7 8h10v5.5L14 16H7z"/><path d="M12 8v8" stroke-dasharray="1.6 2"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 16.5h4" stroke-dasharray="2 2"/></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M14.6 12.3a3 3 0 1 0 0 4.2M9 13.5h4M9 15.3h4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><path d="M12 7.8v.1"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.6 6.6L12 13l8.4-6.4"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4"/><path d="M3 16l9 4 9-4"/></symbol><symbol id="i-blade" viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M6 19V8.5L12 4l6 4.5V19"/><path d="M12 4v15" stroke-dasharray="1.6 2"/></symbol><symbol id="i-laser" viewBox="0 0 24 24"><path d="M12 3v6"/><path d="M8 9h8l-4 5z"/><path d="M12 14v3" stroke-dasharray="1 1.6"/><path d="M4 20h16"/><path d="M9 20l1.5-2.5h3L15 20"/></symbol><symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 16.5L16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l2 2M10 9.5l1.5 1.5M13 6.5l2 2"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol><symbol id="i-sheet" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.9 12.1L19 4"/><path d="M16 7l2.5 2.5M13.8 9.2l2 2"/></symbol><symbol id="i-pen2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 5v5h-5"/><path d="M19.4 10A8 8 0 1 0 20 14"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol><symbol id="i-win" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></symbol></svg>
 
 <nav class="bar" id="bar" role="tablist" aria-label="Schede aperte"></nav>
 
@@ -187,6 +190,7 @@ label{display:grid;gap:6px}
   <div class="tools">
    <div class="srch"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Cerca uno strumento" aria-label="Cerca"></div>
    <button id="mode" class="sec mode" type="button"></button>
+   <button id="inst" class="sec" type="button" hidden><svg class="i"><use href="#i-dl"/></svg>Installa app</button>
    <button id="addBtn" type="button"><svg class="i"><use href="#i-pen2"/></svg>Aggiungi</button>
   </div>
  </div>
@@ -209,7 +213,7 @@ label{display:grid;gap:6px}
   <ol class="steps">
    <li data-n="1"><div><strong>Apri</strong><span>Clicca uno strumento: si apre in una scheda qui in alto. Puoi tenerne aperte più di una e chiuderle con la ×.</span></div></li>
    <li data-n="2"><div><strong>Aggiungi i tuoi</strong><span>Con “Aggiungi” inserisci i tuoi strumenti: restano privati, salvati solo in questo browser. Il catalogo AGF è uguale per tutti e non si modifica.</span></div></li>
-   <li data-n="3"><div><strong>Installa</strong><span>In Chrome o Edge usa l'icona “Installa” nella barra degli indirizzi: la dashboard diventa un'app sul desktop, su Windows e su Mac.</span></div></li>
+   <li data-n="3"><div><strong>Installa</strong><span>Premi “Installa app” in alto: la dashboard diventa un'app sul computer, su Windows e su Mac, con Chrome o Edge.</span></div></li>
   </ol>
  </details>
 </main>
@@ -242,6 +246,15 @@ label{display:grid;gap:6px}
    <button type="button" class="sec" id="fx">Annulla</button>
    <button type="submit">Salva</button>
   </div>
+ </form>
+</dialog>
+
+<dialog id="idlg">
+ <form id="if" method="dialog">
+  <h2>Installa la dashboard come app</h2>
+  <div id="itext"></div>
+  <p class="hint" style="margin:0">Una volta installata, “Strumenti AGF” si apre in una finestra sua, senza barre del browser, e la trovi nel menu Start (Windows), nel Launchpad o nel Dock (Mac). Se l'hai già installata, cercala lì.</p>
+  <div class="act"><button type="submit">Ho capito</button></div>
  </form>
 </dialog>
 
@@ -482,6 +495,30 @@ const isDark=()=>getComputedStyle(document.documentElement).colorScheme.includes
 function paintMode(){const d=isDark();$('mode').innerHTML=svg(d?'sun':'moon');$('mode').title=d?'Modalità chiara':'Modalità scura';$('mode').setAttribute('aria-label',$('mode').title)}
 $('mode').onclick=()=>{const m=isDark()?'light':'dark';document.documentElement.dataset.mode=m;try{localStorage.setItem('agf-mode',m)}catch{}paintMode()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',paintMode);
+
+/* ---------- Install as app ---------- */
+let installEvt=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(!standalone())$('inst').hidden=false;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+addEventListener('appinstalled',()=>{$('inst').hidden=true;installEvt=null;toast('App installata: la trovi tra le tue applicazioni come “Strumenti AGF”.',7000)});
+function installHelp(){
+ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+ let h;
+ if(ios)h='<ol class="isteps"><li>Apri questa pagina con <b>Safari</b>.</li><li>Tocca <b>Condividi</b> (il quadrato con la freccia).</li><li>Scegli <b>Aggiungi alla schermata Home</b>.</li></ol>';
+ else if(/Edg\//.test(ua))h='<ol class="isteps"><li>Clicca l\'icona <b>Installa</b> a destra nella barra degli indirizzi,</li><li>oppure apri il menu <b>…</b> › <b>App</b> › <b>Installa questo sito come app</b>.</li></ol>';
+ else if(/Chrome\//.test(ua))h='<ol class="isteps"><li>Clicca l\'icona <b>Installa</b> (un monitor con la freccia) a destra nella barra degli indirizzi,</li><li>oppure apri il menu <b>⋮</b> › <b>Trasmetti, salva e condividi</b> › <b>Installa pagina come app</b>.</li></ol>';
+ else if(/Firefox\//.test(ua))h='<p style="margin:0">Firefox non installa le app web: apri questo indirizzo con <b>Chrome</b> o <b>Edge</b> e premi di nuovo “Installa app”.</p>';
+ else if(/Safari\//.test(ua))h='<ol class="isteps"><li>In Safari apri il menu <b>File</b> (oppure <b>Condividi</b>).</li><li>Scegli <b>Aggiungi al Dock</b>.</li></ol>';
+ else h='<p style="margin:0">Apri questo indirizzo con <b>Chrome</b> o <b>Edge</b> e premi di nuovo “Installa app”.</p>';
+ $('itext').innerHTML=h;$('idlg').showModal();
+}
+$('inst').onclick=async()=>{
+ if(!installEvt){installHelp();return}
+ installEvt.prompt();
+ const r=await installEvt.userChoice.catch(()=>null);installEvt=null;
+ if(r?.outcome!=='accepted')toast('Installazione annullata. Puoi riprovare quando vuoi.');
+};
 
 paintMode();render();show(active);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
