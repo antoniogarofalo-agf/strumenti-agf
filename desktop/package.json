@@ -1,0 +1,44 @@
+{
+  "name": "strumenti-agf",
+  "productName": "Strumenti AGF",
+  "version": "1.0.0",
+  "description": "Dashboard degli strumenti di lavoro AGF PrintValue",
+  "author": "AGF PrintValue",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "it.agf.strumenti",
+    "productName": "Strumenti AGF",
+    "copyright": "AGF PrintValue",
+    "files": ["main.js", "offline.html", "icon.png"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "Strumenti-AGF-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Strumenti AGF"
+    },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "notarize": false,
+      "artifactName": "Strumenti-AGF.${ext}"
+    },
+    "dmg": { "title": "Strumenti AGF" }
+  }
+}

@@ -1,0 +1,54 @@
+# Builds the desktop app for Windows (.exe) and Mac (.dmg) and attaches both
+# to a GitHub release. Start it by pushing a tag such as desktop-v1.0.1.
+name: App desktop
+
+on:
+  push:
+    tags: ["desktop-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx electron-builder --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-${{ matrix.os }}
+          path: |
+            desktop/dist/Strumenti-AGF-Setup.exe
+            desktop/dist/Strumenti-AGF.dmg
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Pubblica la versione
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" out/Strumenti-AGF-Setup.exe out/Strumenti-AGF.dmg \
+            --repo "$GITHUB_REPOSITORY" --latest \
+            --title "Strumenti AGF ${GITHUB_REF_NAME#desktop-v}" \
+            --notes "App desktop della dashboard Strumenti AGF. Windows: Strumenti-AGF-Setup.exe. Mac: Strumenti-AGF.dmg."
