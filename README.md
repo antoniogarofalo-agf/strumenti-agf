@@ -1,11 +1,12 @@
 # Strumenti AGF
 
-Dashboard che raccoglie gli strumenti di lavoro AGF PrintValue: ogni strumento è una scheda con anteprima, da cliccare per aprirlo.
+Dashboard che raccoglie gli strumenti di lavoro AGF PrintValue.
 
-- **Aggiungere uno strumento**: pulsante *Aggiungi* o riquadro *+*, incollando un link https.
-- **Preferiti**: stellina sulla scheda; i preferiti compaiono in alto come scorciatoie.
-- **Riordinare**: trascina le schede.
+- **Catalogo AGF**: strumenti uguali per tutti, non modificabili dalla pagina. Per cambiarli si modifica l'elenco `CATALOG` in `index.html`.
+- **I miei strumenti**: ognuno aggiunge i propri link con *Aggiungi*. Restano privati, salvati solo nel browser di chi li aggiunge.
+- **Schede**: gli strumenti si aprono in schede dentro la dashboard, come in Chrome. Si chiudono con la × o con il clic centrale; Ctrl+1…9 passa da una scheda all'altra. Gli strumenti che non si lasciano incorporare (artefatti claude.ai, siti con accesso come VG7 e Arvea) si aprono in una finestra separata, che compare comunque tra le schede.
+- **Preferiti**: stellina sulla scheda; compaiono in alto come scorciatoie.
 - **Modalità chiara/scura**: tasto in alto.
 - **Installare come app**: in Chrome o Edge, icona *Installa* nella barra degli indirizzi.
 
-Aggiunte e modifiche restano salvate nel browser di chi le fa.
+`tools/scatola-e-bancale.html` è lo strumento Scatola e bancale (calcolo dorso, plancia e resa imballo).
