@@ -1,5 +1,5 @@
 // Keeps the dashboard usable offline: network first, cached copy as fallback.
-const C='agf-strumenti-v4';
+const C='agf-strumenti-v5';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{

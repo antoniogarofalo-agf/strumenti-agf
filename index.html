@@ -190,7 +190,7 @@ label{display:grid;gap:6px}
   <div class="tools">
    <div class="srch"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Cerca uno strumento" aria-label="Cerca"></div>
    <button id="mode" class="sec mode" type="button"></button>
-   <button id="inst" class="sec" type="button" hidden><svg class="i"><use href="#i-dl"/></svg>Installa app</button>
+   <button id="inst" class="sec" type="button" hidden><svg class="i"><use href="#i-dl"/></svg><span id="instT">Scarica l'app</span></button>
    <button id="addBtn" type="button"><svg class="i"><use href="#i-pen2"/></svg>Aggiungi</button>
   </div>
  </div>
@@ -213,7 +213,7 @@ label{display:grid;gap:6px}
   <ol class="steps">
    <li data-n="1"><div><strong>Apri</strong><span>Clicca uno strumento: si apre in una scheda qui in alto. Puoi tenerne aperte più di una e chiuderle con la ×.</span></div></li>
    <li data-n="2"><div><strong>Aggiungi i tuoi</strong><span>Con “Aggiungi” inserisci i tuoi strumenti: restano privati, salvati solo in questo browser. Il catalogo AGF è uguale per tutti e non si modifica.</span></div></li>
-   <li data-n="3"><div><strong>Installa</strong><span>Premi “Installa app” in alto: la dashboard diventa un'app sul computer, su Windows e su Mac, con Chrome o Edge.</span></div></li>
+   <li data-n="3"><div><strong>Installa</strong><span>Premi “Scarica l'app” in alto: scarichi il programma di installazione per Windows o per Mac.</span></div></li>
   </ol>
  </details>
 </main>
@@ -251,9 +251,9 @@ label{display:grid;gap:6px}
 
 <dialog id="idlg">
  <form id="if" method="dialog">
-  <h2>Installa la dashboard come app</h2>
+  <h2 id="ititle">Installa la dashboard come app</h2>
   <div id="itext"></div>
-  <p class="hint" style="margin:0">Una volta installata, “Strumenti AGF” si apre in una finestra sua, senza barre del browser, e la trovi nel menu Start (Windows), nel Launchpad o nel Dock (Mac). Se l'hai già installata, cercala lì.</p>
+  <p class="hint" style="margin:0">L'app apre questa dashboard in una finestra sua; gli strumenti che qui si aprono “in finestra separata” si aprono come finestre dell'app, non nel browser.</p>
   <div class="act"><button type="submit">Ho capito</button></div>
  </form>
 </dialog>
@@ -280,9 +280,9 @@ const host=u=>{try{return new URL(u,location.href).hostname.replace(/^www\./,'')
 const CATALOG=[
  {id:'tico',name:'Maschera etichette TICO',url:'https://antoniogarofalo-agf.github.io/maschera-etichette-tico/',note:'Etichette per TICO',icon:'pen',thumb:'assets/thumbs/tico.jpg',open:'tab'},
  {id:'scatola',name:'Scatola e bancale',url:'tools/scatola-e-bancale.html',note:'Dorso, plancia e resa copie per scatola e bancale',icon:'truck',thumb:'assets/thumbs/scatola.jpg',open:'tab'},
- {id:'sop',name:'Preventivatore SOP',url:'https://claude.ai/artifact/8up2WQEfENd7ADgEaRSRR9',note:'Preventivi SOP',icon:'euro',open:'window'},
- {id:'vg7',name:'VG7',url:'https://www.printvalue.it/print/index.php',note:'Gestione e preventivi AGF',icon:'file',open:'window'},
- {id:'arvea',name:'Arvea',url:'https://agf.arvea.it/agf/',icon:'layers',open:'window'},
+ {id:'sop',name:'Preventivatore SOP',url:'https://claude.ai/artifact/8up2WQEfENd7ADgEaRSRR9',note:'Preventivi SOP',icon:'euro',thumb:'assets/thumbs/sop.jpg',open:'window'},
+ {id:'vg7',name:'VG7',url:'https://www.printvalue.it/print/index.php',note:'Gestione e preventivi AGF',icon:'file',thumb:'assets/thumbs/vg7.jpg',open:'window'},
+ {id:'arvea',name:'Arvea',url:'https://agf.arvea.it/agf/',icon:'layers',thumb:'assets/thumbs/arvea.jpg',open:'window'},
 ].map((x,i)=>({...x,agf:true,order:i+1}));
 
 // Personal tools, favourites: private, kept in this browser only.
@@ -496,28 +496,32 @@ function paintMode(){const d=isDark();$('mode').innerHTML=svg(d?'sun':'moon');$(
 $('mode').onclick=()=>{const m=isDark()?'light':'dark';document.documentElement.dataset.mode=m;try{localStorage.setItem('agf-mode',m)}catch{}paintMode()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',paintMode);
 
-/* ---------- Install as app ---------- */
+/* ---------- Download the desktop app ---------- */
+const DL='https://github.com/antoniogarofalo-agf/strumenti-agf/releases/latest/download/';
+const ua=navigator.userAgent,plat=(navigator.userAgentData?.platform||navigator.platform||'')+' '+ua;
+const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+const os=ios?'':/Win/i.test(plat)?'win':/Mac/i.test(plat)?'mac':'';
+const inApp=/StrumentiAGF-Desktop/.test(ua)||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 let installEvt=null;
-const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-if(!standalone())$('inst').hidden=false;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
-addEventListener('appinstalled',()=>{$('inst').hidden=true;installEvt=null;toast('App installata: la trovi tra le tue applicazioni come “Strumenti AGF”.',7000)});
-function installHelp(){
- const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+if(!inApp){$('inst').hidden=false;$('instT').textContent=os==='win'?"Scarica l'app per Windows":os==='mac'?"Scarica l'app per Mac":"Installa app"}
+const AFTER={
+ win:`<p style="margin:0">Il download di <b>Strumenti-AGF-Setup.exe</b> è partito. Poi:</p><ol class="isteps"><li>Apri il file scaricato (in basso o nella cartella <b>Download</b>).</li><li>Se compare <b>“PC protetto da Windows”</b>, clicca <b>Ulteriori informazioni</b> › <b>Esegui comunque</b>: succede perché l'app non ha una firma digitale a pagamento.</li><li>L'app si installa e si apre da sola. La trovi nel menu <b>Start</b> e sul desktop come <b>Strumenti AGF</b>.</li></ol>`,
+ mac:`<p style="margin:0">Il download di <b>Strumenti-AGF.dmg</b> è partito. Poi:</p><ol class="isteps"><li>Apri il file scaricato e trascina <b>Strumenti AGF</b> nella cartella <b>Applicazioni</b>.</li><li>Aprila dalle Applicazioni. Se macOS dice che non può verificarla, apri <b>Impostazioni di Sistema</b> › <b>Privacy e sicurezza</b> e clicca <b>Apri comunque</b> (succede perché l'app non ha una firma Apple a pagamento).</li><li>Dalle volte successive si apre normalmente, dal Launchpad o dal Dock.</li></ol>`
+};
+function pwaHelp(){
  let h;
  if(ios)h='<ol class="isteps"><li>Apri questa pagina con <b>Safari</b>.</li><li>Tocca <b>Condividi</b> (il quadrato con la freccia).</li><li>Scegli <b>Aggiungi alla schermata Home</b>.</li></ol>';
- else if(/Edg\//.test(ua))h='<ol class="isteps"><li>Clicca l\'icona <b>Installa</b> a destra nella barra degli indirizzi,</li><li>oppure apri il menu <b>…</b> › <b>App</b> › <b>Installa questo sito come app</b>.</li></ol>';
- else if(/Chrome\//.test(ua))h='<ol class="isteps"><li>Clicca l\'icona <b>Installa</b> (un monitor con la freccia) a destra nella barra degli indirizzi,</li><li>oppure apri il menu <b>⋮</b> › <b>Trasmetti, salva e condividi</b> › <b>Installa pagina come app</b>.</li></ol>';
- else if(/Firefox\//.test(ua))h='<p style="margin:0">Firefox non installa le app web: apri questo indirizzo con <b>Chrome</b> o <b>Edge</b> e premi di nuovo “Installa app”.</p>';
- else if(/Safari\//.test(ua))h='<ol class="isteps"><li>In Safari apri il menu <b>File</b> (oppure <b>Condividi</b>).</li><li>Scegli <b>Aggiungi al Dock</b>.</li></ol>';
- else h='<p style="margin:0">Apri questo indirizzo con <b>Chrome</b> o <b>Edge</b> e premi di nuovo “Installa app”.</p>';
- $('itext').innerHTML=h;$('idlg').showModal();
+ else h='<p style="margin:0">L\'app da scaricare esiste per Windows e Mac. Su questo dispositivo apri l\'indirizzo con <b>Chrome</b> o <b>Edge</b> e usa <b>Installa</b> nella barra degli indirizzi.</p>';
+ $('ititle').textContent='Installa la dashboard come app';$('itext').innerHTML=h;$('idlg').showModal();
 }
 $('inst').onclick=async()=>{
- if(!installEvt){installHelp();return}
- installEvt.prompt();
- const r=await installEvt.userChoice.catch(()=>null);installEvt=null;
- if(r?.outcome!=='accepted')toast('Installazione annullata. Puoi riprovare quando vuoi.');
+ if(os){
+  const a=document.createElement('a');a.href=DL+(os==='win'?'Strumenti-AGF-Setup.exe':'Strumenti-AGF.dmg');a.rel='noopener';document.body.append(a);a.click();a.remove();
+  $('ititle').textContent='Download avviato';$('itext').innerHTML=AFTER[os];$('idlg').showModal();return;
+ }
+ if(installEvt){installEvt.prompt();await installEvt.userChoice.catch(()=>null);installEvt=null;return}
+ pwaHelp();
 };
 
 paintMode();render();show(active);
